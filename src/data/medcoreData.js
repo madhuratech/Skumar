@@ -4,9 +4,53 @@ export const navDropdowns = [
     href: '#products',
     widthClass: 'w-64',
     items: [
-      { label: 'Automatic Gas Manifolds', href: '#products' },
-      { label: 'Medical Vacuum Plants', href: '#products' },
-      { label: 'Wall Outlets & Zone Valves', href: '#products' },
+      {
+        label: 'Upstream Devices', href: '#products', subitem: [
+          { label: 'Cylinder Manifold System', href: '#products' },
+          { label: 'Control Panel With Automatic Change over System', href: '#products' },
+        ]
+      },
+      {
+        label: 'Midstream Devices', href: '#products', subitem: [
+          { label: 'Zonal Valve Box', href: '#products' },
+          {
+            label: 'Medical Alarm Systems', href: '#products', inneritem:
+              [
+                { label: 'Digital/Analog (MED HORN)', href: '#products' },
+                { label: 'LCD Display (MED-TOUCH)', href: '#products' }
+
+              ]
+          },
+          { label: 'Alarm with Valve box units (FLOW Check)', href: '#products' },
+          { label: 'Master Alarm System', href: '#products' }
+        ]
+      },
+      {
+        label: 'Downstream Devices', href: '#products', subitem: [
+          {
+            label: 'Medical Gas outlets', href: '#products', inneritem: [
+              { label: 'Din Standard', href: '#products' },
+              { label: 'British standard', href: "#products" },
+              { label: 'JIS Standard', href: '#products' },
+              { label: 'MED Gas', href: '#products' },
+            ]
+          },
+          { label: 'BPC Flowmeter With Humidifier', href: '#products' },
+          { label: 'Medical Suction Units', href: '#products' },
+          { label: 'Theatre Suction Units', href: '#products' },
+        ]
+      },
+      {
+        label: 'Medical Supply Units', href: '#products', subitem: [
+          { label: 'Bed Head Panel', href: '#products' },
+          { label: 'Pendents (OT/ICU)', href: '#products' }
+        ]
+      },
+      {
+        label: 'Environmental Devices', href: '#products', subitem: [
+          { label: 'Anaesthesia Gas Scavenging System (Simplex/Duplex)', href: '#products' },
+        ]
+      },
     ],
   },
   {
