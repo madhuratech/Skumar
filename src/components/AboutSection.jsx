@@ -10,21 +10,22 @@ export default function AboutSection() {
               className="font-label text-label-lg text-primary-40 uppercase tracking-wider"
               data-design-text-token="label-lg"
             >
-              About MedCore
+              About S-Kumar Medical
             </span>
             <h2
               className="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-navy text-balance"
               data-design-text-token="headline-lg"
             >
-              Engineering Life-Supporting Gas Infrastructure Since 1954
+              Engineering Life-Supporting Gas Infrastructure Since 1988
             </h2>
             <p className="font-body text-body-lg text-text-grey text-pretty" data-design-text-token="body-lg">
-              For more than seven decades, healthcare institutions and research laboratories have relied on MedCore for
-              precision-engineered medical gas pipeline systems, source equipment, and continuous clinical uptime.
+              For nearly four decades, hospitals and healthcare institutions have trusted S-Kumar Engineering Works for
+              precision-manufactured medical gas pipeline systems, source manifolds, and continuous clinical uptime.
             </p>
             <p className="font-body text-body-md text-text-grey text-pretty" data-design-text-token="body-md">
-              From initial architectural specification through installation, certification, and lifecycle service, our
-              engineering teams uphold strict ISO 7396-1 and NFPA 99 safety standards across every continent.
+              From cylinder manifolds and automatic changeover stations to DIN/BS/JIS terminal outlets, bed head panels,
+              and OT pendants, our ISO 13485 &amp; ISO 9001 certified systems uphold strict ISO 7396-1, HTM 02-01, and
+              NFPA 99 safety standards.
             </p>
 
             <div className="grid grid-cols-3 gap-4 py-5 border-y border-light-outline my-2">

@@ -1,55 +1,75 @@
 export const navDropdowns = [
   {
     label: 'Products',
-    href: '#products',
+    href: '#/products',
     widthClass: 'w-64',
     items: [
       {
-        label: 'Upstream Devices', href: '#products', subitem: [
-          { label: 'Cylinder Manifold System', href: '#products' },
-          { label: 'Control Panel With Automatic Change over System', href: '#products' },
-        ]
-      },
-      {
-        label: 'Midstream Devices', href: '#products', subitem: [
-          { label: 'Zonal Valve Box', href: '#products' },
+        label: 'Upstream Devices',
+        href: '#/category/upstream-devices',
+        subitem: [
+          { label: 'Cylinder Manifold System', href: '#/product/cylinder-manifold-system' },
           {
-            label: 'Medical Alarm Systems', href: '#products', inneritem:
-              [
-                { label: 'Digital/Analog (MED HORN)', href: '#products' },
-                { label: 'LCD Display (MED-TOUCH)', href: '#products' }
-
-              ]
+            label: 'Control Panel With Automatic Change over System',
+            href: '#/product/automatic-changeover-system',
           },
-          { label: 'Alarm with Valve box units (FLOW Check)', href: '#products' },
-          { label: 'Master Alarm System', href: '#products' }
-        ]
+          { label: 'Medical Vacuum Control Panel', href: '#/product/medical-vacuum-control-panel' },
+        ],
       },
       {
-        label: 'Downstream Devices', href: '#products', subitem: [
+        label: 'Midstream Devices',
+        href: '#/category/midstream-devices',
+        subitem: [
+          { label: 'Zonal Valve Box', href: '#/product/zonal-valve-box' },
           {
-            label: 'Medical Gas outlets', href: '#products', inneritem: [
-              { label: 'Din Standard', href: '#products' },
-              { label: 'British standard', href: "#products" },
-              { label: 'JIS Standard', href: '#products' },
-              { label: 'MED Gas', href: '#products' },
-            ]
+            label: 'Medical Alarm Systems',
+            href: '#/category/midstream-devices',
+            inneritem: [
+              { label: 'Digital/Analog (MED HORN)', href: '#/product/alarm-med-horn' },
+              { label: 'LCD Display (MED-TOUCH)', href: '#/product/alarm-med-touch' },
+            ],
           },
-          { label: 'BPC Flowmeter With Humidifier', href: '#products' },
-          { label: 'Medical Suction Units', href: '#products' },
-          { label: 'Theatre Suction Units', href: '#products' },
-        ]
+          { label: 'Alarm with Valve box units (FLOW Check)', href: '#/product/flow-check-avsu' },
+          { label: 'Master Alarm System', href: '#/product/master-alarm-system' },
+        ],
       },
       {
-        label: 'Medical Supply Units', href: '#products', subitem: [
-          { label: 'Bed Head Panel', href: '#products' },
-          { label: 'Pendents (OT/ICU)', href: '#products' }
-        ]
+        label: 'Downstream Devices',
+        href: '#/category/downstream-devices',
+        subitem: [
+          {
+            label: 'Medical Gas outlets',
+            href: '#/product/din-standard-outlet',
+            inneritem: [
+              { label: 'Din Standard', href: '#/product/din-standard-outlet' },
+              { label: 'British standard', href: '#/product/british-standard-outlet' },
+              { label: 'JIS Standard', href: '#/product/jis-standard-outlet' },
+              { label: 'MED Gas', href: '#/product/med-gas-outlet' },
+            ],
+          },
+          { label: 'BPC Flowmeter With Humidifier', href: '#/product/bpc-flowmeter-humidifier' },
+          { label: 'Medical Suction Units', href: '#/product/medical-suction-units' },
+          { label: 'Theatre Suction Units', href: '#/product/theatre-suction-units' },
+        ],
       },
       {
-        label: 'Environmental Devices', href: '#products', subitem: [
-          { label: 'Anaesthesia Gas Scavenging System (Simplex/Duplex)', href: '#products' },
-        ]
+        label: 'Medical Supply Units',
+        href: '#/category/medical-supply-units',
+        subitem: [
+          { label: 'Bed Head Panel', href: '#/product/bed-head-panel' },
+          { label: 'Pendents (OT/ICU)', href: '#/product/pendants-ot-icu' },
+          { label: 'Nurse Call System', href: '#/product/nurse-call-system' },
+        ],
+      },
+      {
+        label: 'Environmental Devices',
+        href: '#/category/environmental-devices',
+        subitem: [
+          {
+            label: 'Anaesthesia Gas Scavenging System (Simplex/Duplex)',
+            href: '#/product/agss-system',
+          },
+        ],
       },
     ],
   },
@@ -78,7 +98,7 @@ export const navDropdowns = [
 export const mobileNavLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About Us', href: '#about' },
-  { label: 'Products', href: '#products' },
+  { label: 'Products', href: '#/products' },
   { label: 'Solutions', href: '#solutions' },
   { label: 'Services', href: '#why-us' },
   { label: 'Resources', href: '#resources' },
@@ -133,38 +153,38 @@ export const heroSlides = [
 ];
 
 export const aboutStats = [
-  { value: '70+', label: 'Years Heritage' },
-  { value: '95+', label: 'Countries Served' },
+  { value: '1988', label: 'Quality Since' },
+  { value: '13485', label: 'ISO Medical QMS' },
   { value: 'ISO', label: '7396-1 Certified' },
 ];
 
 export const products = [
   {
-    series: 'SERIES MG-400',
-    title: 'Digital Automatic Gas Manifold',
+    series: 'GCS / ACO SERIES',
+    title: 'Automatic Changeover & Manifold Systems',
     description:
-      'Continuous high-purity medical gas supply with automated cylinder bank switchover and BMS telemetry.',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCvtJUkrPnTOtKtnjMNGmSC08NGHm_VRTuqF5DmB3qqzx1rHJaUrYqME_sPPfEYbp8fo5W4uHrBAiQn88m0Z11AIMMMZ5yicE8BkPkMpPqtMcLSt-wapmOJOcKNOjlaICz3j56MucxhBf5GrRREeqGJNrzGhreBZIV8SXbLKsGEeeYxcnH4I9R83hg_qP_8ZonoA3lA9u-TT-A6WooKT4iiPW1J2SnN8XEMei7a-VOd2ftaVZ3kP7PMJlU',
-    imageAlt: 'Digital automatic medical gas cylinder manifold',
+      '4-Source, 3-Source, and 2-Source HMI touchscreen changeover units paired with modular high-pressure cylinder manifolds.',
+    imageSrc: '/assets/products/SEMI AUTOMATIC CONTROL PANEL BOARD.png',
+    imageAlt: 'S-Kumar Medical Gas Control Panel Board',
+    href: '#/product/automatic-changeover-system',
   },
   {
-    series: 'SERIES VP-900',
-    title: 'Medical Vacuum Pump Systems',
+    series: 'ZVB / FLOW CHECK',
+    title: 'Zonal Valve Boxes & Area Alarms',
     description:
-      'Triplex and multiplex oil-free claw vacuum plants engineered for quiet, energy-efficient hospital operation.',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBwhCpmQbY4IMvQmMibGWMJWIGIQmmT0Q5sKX6a_ITveNa8VLyuaybotL8bU-V0EXQnvqWgVd_nrxU7zxhA43Uz_g6Itm9l7R4dvVZ9kKtMEN2--sS9S02h8cNsxbTpPZg-_n5CYJ_owzEBGudZKnFKBDHjknzeK4Dt1sm3pEBdJeG-ruxnQ9e1IfrMD3BVSgOAQEsr9pxkExUEman0D0bROg06cwOdg29oRAU2ubPROzPDVvvsFRd1',
-    imageAlt: 'Central medical surgical vacuum pump skid',
+      '1 to 6 gas Area Valve Service Units (AVSU), FLOW CHECK alarm-valve panels, and Zone Alert touchscreen alarms.',
+    imageSrc: '/assets/products/6 GAS VALVE BOX  SIDE ENTRY.png',
+    imageAlt: 'S-Kumar 6 Gas Zonal Valve Box Side Entry',
+    href: '#/product/zonal-valve-box',
   },
   {
-    series: 'SERIES ZV-210',
-    title: 'Wall Outlets & Zone Valve Boxes',
+    series: 'DIN / BS / JIS / MEDGAS',
+    title: 'Medical Gas Terminal Units & Flowmeters',
     description:
-      'Gas-specific indexed terminal units and digital area alarms built for rapid clinical access and infection control.',
-    imageSrc:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDMJ6sLcs3dCFgMGhvLPcwyug-iYNF66dBqp-JMaL2QYBSpf3RV_XM3Y_npPl-1oWf4Hm7t0g99UL-t34YOOdPP0jCDoNgDXNO7l9u3WFG0IKaDmaU_jRN6uQAOJfnbzoCc15Phxts7wPE-lmkFl_LuDGS-9cmORllXNo4Csu4v4ZcNizXLaw4x7Srtu2QFGmgnS2nL76Gz18XSl0AYTVpYYghFoGT2eBN0dqr89sYRZJZks5tgfMRM',
-    imageAlt: 'Medical gas wall outlets and zone valve alarm box',
+      'Gas-specific indexed wall, panel, and pendant outlets alongside back-pressure compensated BPC flowmeters and suction units.',
+    imageSrc: '/assets/products/DIN WALL MOUNTING OUTLET.jpeg',
+    imageAlt: 'S-Kumar DIN Standard Wall Mounting Medical Gas Outlet',
+    href: '#/product/din-standard-outlet',
   },
 ];
 
@@ -233,9 +253,9 @@ export const whyChooseUsItems = [
 export const newsArticles = [
   {
     date: 'November 14, 2026',
-    title: 'MedCore Presents Next-Gen Telemetry at European Healthcare Summit',
+    title: 'S-Kumar Presents Next-Gen 10" HMI Changeover & Master Alarms',
     description:
-      'Showcasing real-time medical gas pressure and purity analytics for multi-campus hospital networks.',
+      'Showcasing real-time medical gas pressure, Modbus RTU telemetry, and Telegram fault alerts for hospital networks.',
     imageSrc:
       'https://lh3.googleusercontent.com/aida/ALJJyrDLJZJC42duGxy0mEkgXC6tUpCv9lpbOrZe_tcdBXk0o_ArBO4737gPCB4PX-hjQV2P0XPEzLaS5MgBPYdftWytGQMlxy6lrmGHgLMUiGtyGkTMPPO95Gl852KWK6Z1y7Le0CB0hJ58RgbruMScsFAGqFHej7JNvXQdEmZp_ENrFYNknTwDAGn6-UjRemWJg30hyTGwKEs34JBIgT6hINgq1tVnI3oBD6TOKZlGwBU',
     imageAlt: 'European Healthcare Engineering Summit',
@@ -269,9 +289,9 @@ export const footerQuickLinks = [
 ];
 
 export const footerProductLinks = [
-  { label: 'Medical Gas Systems', href: '#solutions' },
-  { label: 'Laboratory Gas Systems', href: '#solutions' },
-  { label: 'Vacuum Systems', href: '#solutions' },
-  { label: 'Gas Distribution Systems', href: '#solutions' },
-  { label: 'Global Service Network', href: '#global' },
+  { label: 'Upstream Devices', href: '#/category/upstream-devices' },
+  { label: 'Midstream Devices', href: '#/category/midstream-devices' },
+  { label: 'Downstream Devices', href: '#/category/downstream-devices' },
+  { label: 'Medical Supply Units', href: '#/category/medical-supply-units' },
+  { label: 'Environmental Devices', href: '#/category/environmental-devices' },
 ];

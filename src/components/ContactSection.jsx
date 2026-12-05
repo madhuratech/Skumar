@@ -14,7 +14,7 @@ export default function ContactSection() {
         </p>
         <div className="pt-2">
           <a
-            href="mailto:engineering@medcore-gas.com"
+            href="mailto:skumarengg@yahoo.com"
             className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded bg-pure-white text-dark-navy font-label text-label-lg transition-colors duration-state-change hover:bg-primary-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
           >
             <span data-design-text-token="label-lg">Contact Us</span>

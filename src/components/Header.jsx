@@ -1,68 +1,105 @@
 import { useState } from 'react';
 import { mobileNavLinks, navDropdowns } from '../data/medcoreData';
+import SkumarLogo from './SkumarLogo';
 
 function getChildItems(item) {
   return item.subitem ?? item.subitems ?? item.inneritem ?? item.inneritems ?? [];
 }
 
-const FLYOUT_LEVELS = [
-  {
-    wrapper: 'relative group/submenu',
-    chevron: 'material-symbols-outlined text-body-md text-text-grey group-hover/submenu:text-dark-navy shrink-0',
-    panel:
-      'invisible opacity-0 pointer-events-none group-hover/submenu:visible group-hover/submenu:opacity-100 group-hover/submenu:pointer-events-auto group-focus-within/submenu:visible group-focus-within/submenu:opacity-100 group-focus-within/submenu:pointer-events-auto transition-opacity duration-state-change absolute left-full -top-2 pl-1.5 w-72 z-50',
-  },
-  {
-    wrapper: 'relative group/innermenu',
-    chevron: 'material-symbols-outlined text-body-md text-text-grey group-hover/innermenu:text-dark-navy shrink-0',
-    panel:
-      'invisible opacity-0 pointer-events-none group-hover/innermenu:visible group-hover/innermenu:opacity-100 group-hover/innermenu:pointer-events-auto group-focus-within/innermenu:visible group-focus-within/innermenu:opacity-100 group-focus-within/innermenu:pointer-events-auto transition-opacity duration-state-change absolute left-full -top-2 pl-1.5 w-64 z-50',
-  },
-];
+function ProductsDropdownPanel({ dropdown, onNavigate, onClose }) {
+  const categories = dropdown.items;
+  const [activeCatIdx, setActiveCatIdx] = useState(0);
 
-function DesktopDropdownItem({ item, depth = 0 }) {
-  const children = getChildItems(item);
-  const level = FLYOUT_LEVELS[depth];
+  const activeCategory = categories[activeCatIdx] || categories[0];
+  const products = getChildItems(activeCategory);
 
-  if (children.length === 0 || !level) {
-    return (
-      <a
-        href={item.href}
-        className="block px-4 py-2.5 font-body text-body-md text-text-dark hover:bg-light-background hover:text-dark-navy transition-colors duration-state-change leading-snug"
-        data-design-text-token="body-md"
-      >
-        {item.label}
-      </a>
-    );
-  }
+  const handleLink = (href, e) => {
+    if (onClose) onClose();
+    if (onNavigate) onNavigate(href, e);
+  };
 
   return (
-    <div className={level.wrapper}>
-      <a
-        href={item.href}
-        aria-haspopup="true"
-        className="flex items-center justify-between gap-2 px-4 py-2.5 font-body text-body-md text-text-dark hover:bg-light-background hover:text-dark-navy transition-colors duration-state-change leading-snug"
-        data-design-text-token="body-md"
-      >
-        <span>{item.label}</span>
-        <span className={level.chevron} aria-hidden="true">
-          chevron_right
-        </span>
-      </a>
-      <div className={level.panel}>
-        <div className="bg-pure-white text-text-dark border border-light-outline rounded-md py-2 shadow-md">
-          {children.map((child) => (
-            <DesktopDropdownItem key={child.label} item={child} depth={depth + 1} />
-          ))}
+    <div className="bg-pure-white text-text-dark border border-light-outline rounded-lg shadow-xl overflow-hidden w-[580px] max-w-[92vw]">
+      <div className="grid grid-cols-12 min-h-[260px]">
+        {/* Left Column: Categories */}
+        <div className="col-span-5 bg-light-background/80 border-r border-light-outline py-2.5 flex flex-col">
+          {categories.map((cat, idx) => {
+            const isActive = idx === activeCatIdx;
+            return (
+              <a
+                key={cat.label}
+                href={cat.href}
+                onMouseEnter={() => setActiveCatIdx(idx)}
+                onFocus={() => setActiveCatIdx(idx)}
+                onClick={(e) => handleLink(cat.href, e)}
+                className={`flex items-center justify-between px-4 py-2.5 font-label text-label-md transition-colors border-l-[3px] ${
+                  isActive
+                    ? 'border-primary-blue bg-pure-white text-primary-blue font-bold'
+                    : 'border-transparent text-text-dark hover:bg-pure-white/70 hover:text-primary-40'
+                }`}
+              >
+                <span>{cat.label}</span>
+                <span
+                  className={`material-symbols-outlined text-[18px] ${
+                    isActive ? 'text-primary-blue' : 'text-text-grey/60'
+                  }`}
+                  aria-hidden="true"
+                >
+                  chevron_right
+                </span>
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Right Column: Products & Sub-variants */}
+        <div className="col-span-7 bg-pure-white py-2.5 px-3 flex flex-col gap-0.5">
+          {products.map((prod) => {
+            const subVariants = getChildItems(prod);
+            return (
+              <div key={prod.label} className="flex flex-col">
+                <a
+                  href={prod.href}
+                  onClick={(e) => handleLink(prod.href, e)}
+                  className="flex items-center justify-between gap-2 px-3 py-2 rounded-md font-body text-body-md text-text-dark hover:bg-light-background hover:text-primary-blue transition-colors leading-snug"
+                >
+                  <span className={subVariants.length > 0 ? 'font-bold text-dark-navy' : ''}>{prod.label}</span>
+                  {subVariants.length === 0 && (
+                    <span
+                      className="material-symbols-outlined text-[16px] text-text-grey/50 shrink-0"
+                      aria-hidden="true"
+                    >
+                      arrow_forward
+                    </span>
+                  )}
+                </a>
+                {subVariants.length > 0 && (
+                  <div className="ml-3 pl-3 mb-1.5 border-l border-light-outline flex flex-col gap-0.5">
+                    {subVariants.map((variant) => (
+                      <a
+                        key={variant.label}
+                        href={variant.href}
+                        onClick={(e) => handleLink(variant.href, e)}
+                        className="px-2.5 py-1.5 rounded font-body text-body-sm text-text-grey hover:bg-light-background hover:text-primary-blue transition-colors"
+                      >
+                        {variant.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
   );
 }
 
-export default function Header() {
+export default function Header({ onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMobileDropdown, setOpenMobileDropdown] = useState(null);
+  const [openDesktopMenu, setOpenDesktopMenu] = useState(null);
 
   const dropdownByLabel = Object.fromEntries(navDropdowns.map((d) => [d.label, d]));
 
@@ -70,39 +107,32 @@ export default function Header() {
     setOpenMobileDropdown((prev) => (prev === label ? null : label));
   };
 
+  const handleLinkClick = (href, e) => {
+    setMobileMenuOpen(false);
+    setOpenDesktopMenu(null);
+    if (onNavigate) {
+      onNavigate(href, e);
+    }
+  };
+
   return (
-    <header className="sticky top-0 z-50 bg-primary-blue text-pure-white border-b border-primary-40">
+    <header className="sticky top-0 z-50 bg-primary-blue text-pure-white border-b border-primary-40 shadow-sm">
       <div className="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Company Logo */}
+        {/* S-Kumar Medical Logo */}
         <a
           href="#home"
-          className="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white rounded"
+          onClick={(e) => handleLinkClick('#home', e)}
+          aria-label="S-Kumar Medical Home"
+          className="flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white rounded"
         >
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="6" fill="#00466B" />
-            <path d="M18 8V28M8 18H28" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
-            <circle cx="18" cy="18" r="4" fill="#007BC3" stroke="#FFFFFF" strokeWidth="2" />
-          </svg>
-          <div className="flex flex-col">
-            <span
-              className="font-headline text-title-lg leading-none text-pure-white tracking-tight"
-              data-design-text-token="title-lg"
-            >
-              MedCore
-            </span>
-            <span
-              className="font-label text-label-sm text-pure-white uppercase tracking-wider"
-              data-design-text-token="label-sm"
-            >
-              Medical Gas Systems
-            </span>
-          </div>
+          <SkumarLogo variant="header" />
         </a>
 
         {/* Desktop Navigation Links */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
           <a
             href="#home"
+            onClick={(e) => handleLinkClick('#home', e)}
             className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
             data-design-text-token="label-lg"
           >
@@ -110,39 +140,77 @@ export default function Header() {
           </a>
           <a
             href="#about"
+            onClick={(e) => handleLinkClick('#about', e)}
             className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
             data-design-text-token="label-lg"
           >
             About Us
           </a>
 
-          {navDropdowns.map((dropdown) => (
-            <div key={dropdown.label} className="relative group/menu">
-              <a
-                href={dropdown.href}
-                aria-haspopup="true"
-                className="inline-flex items-center gap-1 font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
-                data-design-text-token="label-lg"
-              >
-                <span>{dropdown.label}</span>
-                <span className="material-symbols-outlined text-body-md" aria-hidden="true">
-                  expand_more
-                </span>
-              </a>
+          {navDropdowns.map((dropdown) => {
+            const isProducts = dropdown.label === 'Products';
+            const isOpen = openDesktopMenu === dropdown.label;
+
+            return (
               <div
-                className={`invisible opacity-0 pointer-events-none group-hover/menu:visible group-hover/menu:opacity-100 group-hover/menu:pointer-events-auto group-focus-within/menu:visible group-focus-within/menu:opacity-100 group-focus-within/menu:pointer-events-auto transition-opacity duration-state-change absolute left-0 top-full pt-2 ${dropdown.widthClass} z-50`}
+                key={dropdown.label}
+                className="relative"
+                onMouseEnter={() => setOpenDesktopMenu(dropdown.label)}
+                onMouseLeave={() => setOpenDesktopMenu(null)}
               >
-                <div className="bg-pure-white text-text-dark border border-light-outline rounded-md py-2 shadow-sm">
-                  {dropdown.items.map((item) => (
-                    <DesktopDropdownItem key={item.label} item={item} />
-                  ))}
+                <a
+                  href={dropdown.href}
+                  onClick={(e) => handleLinkClick(dropdown.href, e)}
+                  aria-haspopup="true"
+                  aria-expanded={isOpen}
+                  className="inline-flex items-center gap-1 font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
+                  data-design-text-token="label-lg"
+                >
+                  <span>{dropdown.label}</span>
+                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                    expand_more
+                  </span>
+                </a>
+
+                <div
+                  className={`transition-all duration-state-change absolute ${
+                    isProducts ? '-left-16 pt-3' : 'left-0 pt-3'
+                  } top-full z-50 ${
+                    isOpen
+                      ? 'visible opacity-100 translate-y-0 pointer-events-auto'
+                      : 'invisible opacity-0 -translate-y-1 pointer-events-none'
+                  }`}
+                >
+                  {isProducts ? (
+                    <ProductsDropdownPanel
+                      dropdown={dropdown}
+                      onNavigate={onNavigate}
+                      onClose={() => setOpenDesktopMenu(null)}
+                    />
+                  ) : (
+                    <div
+                      className={`bg-pure-white text-text-dark border border-light-outline rounded-lg py-2 shadow-xl ${dropdown.widthClass}`}
+                    >
+                      {dropdown.items.map((item) => (
+                        <a
+                          key={item.label}
+                          href={item.href}
+                          onClick={(e) => handleLinkClick(item.href, e)}
+                          className="block px-4 py-2.5 font-body text-body-md text-text-dark hover:bg-light-background hover:text-primary-40 transition-colors duration-state-change"
+                        >
+                          {item.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           <a
             href="#resources"
+            onClick={(e) => handleLinkClick('#resources', e)}
             className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
             data-design-text-token="label-lg"
           >
@@ -150,6 +218,7 @@ export default function Header() {
           </a>
           <a
             href="#contact"
+            onClick={(e) => handleLinkClick('#contact', e)}
             className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
             data-design-text-token="label-lg"
           >
@@ -161,6 +230,7 @@ export default function Header() {
         <div className="flex items-center gap-3">
           <a
             href="#global"
+            onClick={(e) => handleLinkClick('#global', e)}
             data-component-id="button-with-icon"
             data-component-type="button"
             data-component-variant="with-icon"
@@ -191,7 +261,7 @@ export default function Header() {
       {/* Mobile Navigation Drawer */}
       <div
         id="mobile-nav-drawer"
-        className={`${mobileMenuOpen ? 'block' : 'hidden'} lg:hidden bg-primary-40 border-t border-primary-30 px-5 py-4`}
+        className={`${mobileMenuOpen ? 'block' : 'hidden'} lg:hidden bg-primary-40 border-t border-primary-30 px-5 py-4 max-h-[80vh] overflow-y-auto`}
       >
         <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
           {mobileNavLinks.map((link) => {
@@ -203,7 +273,7 @@ export default function Header() {
                 <a
                   key={link.label}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
+                  onClick={(e) => handleLinkClick(link.href, e)}
                   className="py-2.5 font-label text-label-lg text-pure-white border-b border-primary-30"
                   data-design-text-token="label-lg"
                 >
@@ -217,7 +287,7 @@ export default function Header() {
                 <div className="flex items-center justify-between">
                   <a
                     href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => handleLinkClick(link.href, e)}
                     className="flex-1 py-2.5 font-label text-label-lg text-pure-white"
                     data-design-text-token="label-lg"
                   >
@@ -243,7 +313,7 @@ export default function Header() {
                         <div key={item.label} className="flex flex-col">
                           <a
                             href={item.href}
-                            onClick={() => setMobileMenuOpen(false)}
+                            onClick={(e) => handleLinkClick(item.href, e)}
                             className="py-1.5 font-body text-body-md text-primary-95 hover:text-pure-white"
                             data-design-text-token="body-md"
                           >
@@ -257,7 +327,7 @@ export default function Header() {
                                   <div key={sub.label} className="flex flex-col">
                                     <a
                                       href={sub.href}
-                                      onClick={() => setMobileMenuOpen(false)}
+                                      onClick={(e) => handleLinkClick(sub.href, e)}
                                       className="py-1 font-body text-body-md text-primary-90 hover:text-pure-white"
                                       data-design-text-token="body-md"
                                     >
@@ -269,7 +339,7 @@ export default function Header() {
                                           <a
                                             key={inner.label}
                                             href={inner.href}
-                                            onClick={() => setMobileMenuOpen(false)}
+                                            onClick={(e) => handleLinkClick(inner.href, e)}
                                             className="py-1 font-body text-body-md text-primary-90/90 hover:text-pure-white"
                                             data-design-text-token="body-md"
                                           >
@@ -293,7 +363,7 @@ export default function Header() {
           })}
           <a
             href="#global"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={(e) => handleLinkClick('#global', e)}
             className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-dark-navy text-pure-white font-label text-label-lg"
             data-design-text-token="label-lg"
           >
