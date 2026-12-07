@@ -41,18 +41,20 @@ export default function ProductDetailPage({ slug, onNavigate }) {
     <div className="bg-pure-white">
       {/* Full-Bleed Blended Hero Banner with Layered Blue Waves */}
       <section className="relative overflow-hidden bg-[#002B49] text-pure-white min-h-[420px] lg:min-h-[480px] flex items-center">
-        {/* Right-side Blended Product Image Backdrop */}
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[62%] bg-gradient-to-l from-[#E8F1F8] via-[#DCE9F4] to-[#002B49] flex items-center justify-end pr-6 lg:pr-16 pointer-events-none">
-          <img
-            src={activeImage.src}
-            alt={activeImage.caption || product.name}
-            className="max-h-[340px] lg:max-h-[400px] w-auto object-contain opacity-95 drop-shadow-xl"
-          />
+        {/* Right-side Blended Product Image Backdrop (Uniform Bounding Box) */}
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[56%] bg-gradient-to-l from-[#FFFFFF] via-[#F4F8FC] via-65% to-[#002B49] flex items-center justify-end pr-6 lg:pr-14 pb-10 pointer-events-none">
+          <div className="w-[300px] sm:w-[360px] lg:w-[420px] h-[240px] sm:h-[280px] lg:h-[320px] flex items-center justify-center relative z-[5]">
+            <img
+              src={activeImage.src}
+              alt={activeImage.caption || product.name}
+              className="max-h-full max-w-full w-auto h-auto object-contain opacity-100 drop-shadow-xl"
+            />
+          </div>
         </div>
 
-        {/* Left-to-Right Deep Navy Gradient Overlay (Seamless Blend) */}
+        {/* Left-to-Right Deep Navy Gradient Overlay (Fades cleanly before product image) */}
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#002642] via-[#003E68]/90 via-45% to-transparent pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-[#002642] from-25% via-[#003E68]/95 via-42% to-transparent to-58% pointer-events-none"
           aria-hidden="true"
         />
 
