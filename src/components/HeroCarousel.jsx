@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { heroSlides } from '../data/medcoreData';
 
-export default function HeroCarousel() {
+export default function HeroCarousel({ onNavigate }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [timerVersion, setTimerVersion] = useState(0);
 
@@ -39,8 +39,8 @@ export default function HeroCarousel() {
       className="relative bg-pure-white border-b border-light-outline overflow-hidden"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[500px] lg:min-h-[540px]">
-        {/* Left Side: Full-Bleed Image Carousel with Curved Blue Divider */}
-        <div className="relative lg:col-span-6 min-h-[320px] sm:min-h-[380px] lg:min-h-[540px] bg-dark-navy overflow-hidden">
+        {/* Left Side: Studio Product Showcase with Curved Blue Divider */}
+        <div className="relative lg:col-span-6 min-h-[320px] sm:min-h-[380px] lg:min-h-[540px] bg-gradient-to-br from-[#F4F8FC] via-[#FFFFFF] to-[#E6F0F8] overflow-hidden flex items-center justify-center">
           {heroSlides.map((slide, index) => {
             const isActive = index === currentIndex;
             return (
@@ -49,44 +49,12 @@ export default function HeroCarousel() {
                 id={`hero-slide-img-${index}`}
                 src={slide.imageSrc}
                 alt={slide.imageAlt}
-                className={`hero-slide-img absolute inset-0 w-full h-full object-cover transition-opacity duration-carousel-transition ${
+                className={`hero-slide-img absolute inset-0 w-full h-full object-contain p-10 lg:p-16 lg:pr-24 transition-opacity duration-carousel-transition ${
                   isActive ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
               />
             );
           })}
-
-          {/* Subtle gradient scrim for control legibility */}
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-dark-navy/45 to-transparent"
-            aria-hidden="true"
-          />
-
-          {/* Bottom Image Pagination Dots */}
-          <div
-            role="group"
-            aria-label="Slide indicators"
-            className="absolute bottom-9 lg:bottom-5 left-1/2 lg:left-[46%] -translate-x-1/2 z-20 flex items-center gap-2.5"
-          >
-            {heroSlides.map((slide, index) => {
-              const isActive = index === currentIndex;
-              return (
-                <button
-                  key={slide.eyebrow}
-                  type="button"
-                  data-slide-index={index}
-                  aria-label={`Slide ${index + 1}`}
-                  aria-current={isActive ? 'true' : 'false'}
-                  onClick={() => handleManualSelect(index)}
-                  className={`hero-dot w-3 h-3 rounded-full transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white ${
-                    isActive
-                      ? 'bg-primary-blue ring-2 ring-pure-white'
-                      : 'bg-pure-white/90 hover:bg-pure-white'
-                  }`}
-                />
-              );
-            })}
-          </div>
 
           {/* Desktop Curved Blue Accent & White Divider */}
           <svg
@@ -188,6 +156,7 @@ export default function HeroCarousel() {
               <a
                 id="hero-primary-cta"
                 href={currentSlide.ctaHref}
+                onClick={(e) => onNavigate && onNavigate(currentSlide.ctaHref, e)}
                 data-component-id="button-primary"
                 data-component-type="button"
                 data-component-variant="primary"
@@ -202,7 +171,8 @@ export default function HeroCarousel() {
               </a>
 
               <a
-                href="#about"
+                href="#/about"
+                onClick={(e) => onNavigate && onNavigate('#/about', e)}
                 data-component-id="button-secondary"
                 data-component-type="button"
                 data-component-variant="secondary"
@@ -210,33 +180,6 @@ export default function HeroCarousel() {
               >
                 <span data-design-text-token="label-lg">Discover More</span>
               </a>
-            </div>
-
-            {/* Slide Counter & Segmented Progress Indicators */}
-            <div className="flex items-center gap-4 pt-4">
-              <span className="font-mono text-mono-md text-text-grey tabular-nums">
-                <strong className="text-dark-navy font-bold">{formattedCurrent}</strong> / {formattedTotal}
-              </span>
-
-              <div role="group" aria-label="Slide controls" className="flex items-center gap-2">
-                {heroSlides.map((slide, index) => {
-                  const isActive = index === currentIndex;
-                  return (
-                    <button
-                      key={slide.eyebrow}
-                      type="button"
-                      aria-label={`Go to slide ${index + 1}`}
-                      aria-current={isActive ? 'true' : 'false'}
-                      onClick={() => handleManualSelect(index)}
-                      className={`h-1 w-10 rounded-full transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue ${
-                        isActive
-                          ? 'bg-primary-blue'
-                          : 'bg-neutral-variant-90 hover:bg-primary-90'
-                      }`}
-                    />
-                  );
-                })}
-              </div>
             </div>
           </div>
         </div>

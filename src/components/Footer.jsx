@@ -83,14 +83,14 @@ export default function Footer({ onNavigate }) {
             </h3>
             <div className="flex flex-col gap-2 font-body text-body-md text-primary-90">
               <p data-design-text-token="body-md">
-                No: 14, Raju Naidu 2nd Street, Behind Lotus Hyundai Showroom,
+                14a, Raju Naidu, II nd Street, Ganapathy,
                 <br />
-                Ganapathy, Coimbatore - 641 006, Tamil Nadu, India
+                Coimbatore – 641006, Tamil Nadu, India
               </p>
               <p className="tabular-nums" data-design-text-token="body-md">
-                +91 98944 30303 / +91 422 233 0358
+                +91 80478 35389
               </p>
-              <p data-design-text-token="body-md">skumarengg@yahoo.com | www.skumarmedical.com</p>
+              <p data-design-text-token="body-md">skumarmedical@gmail.com</p>
             </div>
           </div>
         </div>

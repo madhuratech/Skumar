@@ -19,10 +19,10 @@ function ProductsDropdownPanel({ dropdown, onNavigate, onClose }) {
   };
 
   return (
-    <div className="bg-pure-white text-text-dark border border-light-outline rounded-lg shadow-xl overflow-hidden w-[580px] max-w-[92vw]">
+    <div className="bg-pure-white text-text-dark border border-light-outline rounded-lg shadow-2xl overflow-hidden w-[600px] max-w-[92vw]">
       <div className="grid grid-cols-12 min-h-[260px]">
         {/* Left Column: Categories */}
-        <div className="col-span-5 bg-light-background/80 border-r border-light-outline py-2.5 flex flex-col">
+        <div className="col-span-5 bg-light-background/90 border-r border-light-outline py-2.5 flex flex-col">
           {categories.map((cat, idx) => {
             const isActive = idx === activeCatIdx;
             return (
@@ -96,7 +96,7 @@ function ProductsDropdownPanel({ dropdown, onNavigate, onClose }) {
   );
 }
 
-export default function Header({ onNavigate }) {
+export default function Header({ currentPath = '/', onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openMobileDropdown, setOpenMobileDropdown] = useState(null);
   const [openDesktopMenu, setOpenDesktopMenu] = useState(null);
@@ -115,34 +115,50 @@ export default function Header({ onNavigate }) {
     }
   };
 
+  const isRouteActive = (target) => {
+    if (target === '/' || target === '#home') return currentPath === '/';
+    const norm = target.replace(/^#/, '');
+    if (norm === '/products') {
+      return currentPath === '/products' || currentPath.startsWith('/category/') || currentPath.startsWith('/product/');
+    }
+    return currentPath === norm;
+  };
+
   return (
-    <header className="sticky top-0 z-50 bg-primary-blue text-pure-white border-b border-primary-40 shadow-sm">
-      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 bg-pure-white/95 backdrop-blur-md border-b border-light-outline shadow-[0_2px_12px_rgba(0,40,69,0.06)]">
+      {/* Main Corporate Navbar */}
+      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-20 flex items-center justify-between gap-6">
         {/* S-Kumar Medical Logo */}
         <a
-          href="#home"
-          onClick={(e) => handleLinkClick('#home', e)}
+          href="/"
+          onClick={(e) => handleLinkClick('/', e)}
           aria-label="S-Kumar Medical Home"
-          className="flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white rounded"
+          className="flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue rounded"
         >
           <SkumarLogo variant="header" />
         </a>
 
         {/* Desktop Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1.5">
           <a
-            href="#home"
-            onClick={(e) => handleLinkClick('#home', e)}
-            className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
-            data-design-text-token="label-lg"
+            href="/"
+            onClick={(e) => handleLinkClick('/', e)}
+            className={`relative px-3.5 py-2 rounded-md font-label text-label-md transition-colors duration-state-change ${
+              isRouteActive('/')
+                ? 'text-primary-blue bg-light-background font-bold'
+                : 'text-text-dark hover:text-primary-blue hover:bg-light-background/70'
+            }`}
           >
             Home
           </a>
           <a
-            href="#about"
-            onClick={(e) => handleLinkClick('#about', e)}
-            className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
-            data-design-text-token="label-lg"
+            href="/about"
+            onClick={(e) => handleLinkClick('/about', e)}
+            className={`relative px-3.5 py-2 rounded-md font-label text-label-md transition-colors duration-state-change ${
+              isRouteActive('/about')
+                ? 'text-primary-blue bg-light-background font-bold'
+                : 'text-text-dark hover:text-primary-blue hover:bg-light-background/70'
+            }`}
           >
             About Us
           </a>
@@ -150,6 +166,7 @@ export default function Header({ onNavigate }) {
           {navDropdowns.map((dropdown) => {
             const isProducts = dropdown.label === 'Products';
             const isOpen = openDesktopMenu === dropdown.label;
+            const active = isRouteActive(dropdown.href);
 
             return (
               <div
@@ -159,15 +176,18 @@ export default function Header({ onNavigate }) {
                 onMouseLeave={() => setOpenDesktopMenu(null)}
               >
                 <a
-                  href={dropdown.href}
+                  href={dropdown.href.replace(/^#/, '')}
                   onClick={(e) => handleLinkClick(dropdown.href, e)}
                   aria-haspopup="true"
                   aria-expanded={isOpen}
-                  className="inline-flex items-center gap-1 font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
-                  data-design-text-token="label-lg"
+                  className={`relative inline-flex items-center gap-1 px-3.5 py-2 rounded-md font-label text-label-md transition-colors duration-state-change ${
+                    active
+                      ? 'text-primary-blue bg-light-background font-bold'
+                      : 'text-text-dark hover:text-primary-blue hover:bg-light-background/70'
+                  }`}
                 >
                   <span>{dropdown.label}</span>
-                  <span className="material-symbols-outlined text-body-md" aria-hidden="true">
+                  <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                     expand_more
                   </span>
                 </a>
@@ -189,14 +209,14 @@ export default function Header({ onNavigate }) {
                     />
                   ) : (
                     <div
-                      className={`bg-pure-white text-text-dark border border-light-outline rounded-lg py-2 shadow-xl ${dropdown.widthClass}`}
+                      className={`bg-pure-white text-text-dark border border-light-outline rounded-lg py-2 shadow-2xl ${dropdown.widthClass}`}
                     >
                       {dropdown.items.map((item) => (
                         <a
                           key={item.label}
-                          href={item.href}
+                          href={item.href.replace(/^#/, '')}
                           onClick={(e) => handleLinkClick(item.href, e)}
-                          className="block px-4 py-2.5 font-body text-body-md text-text-dark hover:bg-light-background hover:text-primary-40 transition-colors duration-state-change"
+                          className="block px-4 py-2.5 font-body text-body-md text-text-dark hover:bg-light-background hover:text-primary-blue transition-colors duration-state-change"
                         >
                           {item.label}
                         </a>
@@ -209,18 +229,24 @@ export default function Header({ onNavigate }) {
           })}
 
           <a
-            href="#resources"
-            onClick={(e) => handleLinkClick('#resources', e)}
-            className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
-            data-design-text-token="label-lg"
+            href="/resources"
+            onClick={(e) => handleLinkClick('/resources', e)}
+            className={`relative px-3.5 py-2 rounded-md font-label text-label-md transition-colors duration-state-change ${
+              isRouteActive('/resources')
+                ? 'text-primary-blue bg-light-background font-bold'
+                : 'text-text-dark hover:text-primary-blue hover:bg-light-background/70'
+            }`}
           >
             Resources
           </a>
           <a
-            href="#contact"
-            onClick={(e) => handleLinkClick('#contact', e)}
-            className="font-label text-label-lg text-pure-white hover:text-primary-90 transition-colors duration-state-change py-2"
-            data-design-text-token="label-lg"
+            href="/contact"
+            onClick={(e) => handleLinkClick('/contact', e)}
+            className={`relative px-3.5 py-2 rounded-md font-label text-label-md transition-colors duration-state-change ${
+              isRouteActive('/contact')
+                ? 'text-primary-blue bg-light-background font-bold'
+                : 'text-text-dark hover:text-primary-blue hover:bg-light-background/70'
+            }`}
           >
             Contact
           </a>
@@ -229,17 +255,14 @@ export default function Header({ onNavigate }) {
         {/* Desktop CTA + Mobile Hamburger */}
         <div className="flex items-center gap-3">
           <a
-            href="#global"
-            onClick={(e) => handleLinkClick('#global', e)}
-            data-component-id="button-with-icon"
-            data-component-type="button"
-            data-component-variant="with-icon"
-            className="hidden sm:inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-dark-navy text-pure-white font-label text-label-lg transition-colors duration-state-change hover:bg-primary-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pure-white"
+            href="/contact"
+            onClick={(e) => handleLinkClick('/contact', e)}
+            className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary-blue text-pure-white font-label text-label-md shadow-sm transition-colors duration-state-change hover:bg-dark-navy focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
           >
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              location_on
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+              request_quote
             </span>
-            <span data-design-text-token="label-lg">Find Your Local Contact</span>
+            <span>Get a Quote</span>
           </a>
 
           <button
@@ -249,7 +272,7 @@ export default function Header({ onNavigate }) {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-primary-40 bg-primary-blue text-pure-white hover:bg-primary-40 transition-colors duration-state-change"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded border border-light-outline bg-light-background text-dark-navy hover:bg-primary-95 transition-colors duration-state-change"
           >
             <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -261,9 +284,9 @@ export default function Header({ onNavigate }) {
       {/* Mobile Navigation Drawer */}
       <div
         id="mobile-nav-drawer"
-        className={`${mobileMenuOpen ? 'block' : 'hidden'} lg:hidden bg-primary-40 border-t border-primary-30 px-5 py-4 max-h-[80vh] overflow-y-auto`}
+        className={`${mobileMenuOpen ? 'block' : 'hidden'} lg:hidden bg-pure-white border-t border-light-outline px-5 py-4 max-h-[80vh] overflow-y-auto`}
       >
-        <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+        <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
           {mobileNavLinks.map((link) => {
             const dropdown = dropdownByLabel[link.label];
             const isOpen = openMobileDropdown === link.label;
@@ -272,10 +295,9 @@ export default function Header({ onNavigate }) {
               return (
                 <a
                   key={link.label}
-                  href={link.href}
+                  href={link.href.replace(/^#/, '') || '/'}
                   onClick={(e) => handleLinkClick(link.href, e)}
-                  className="py-2.5 font-label text-label-lg text-pure-white border-b border-primary-30"
-                  data-design-text-token="label-lg"
+                  className="py-2.5 font-label text-label-lg text-text-dark border-b border-light-outline"
                 >
                   {link.label}
                 </a>
@@ -283,13 +305,12 @@ export default function Header({ onNavigate }) {
             }
 
             return (
-              <div key={link.label} className="border-b border-primary-30">
+              <div key={link.label} className="border-b border-light-outline">
                 <div className="flex items-center justify-between">
                   <a
-                    href={link.href}
+                    href={link.href.replace(/^#/, '')}
                     onClick={(e) => handleLinkClick(link.href, e)}
-                    className="flex-1 py-2.5 font-label text-label-lg text-pure-white"
-                    data-design-text-token="label-lg"
+                    className="flex-1 py-2.5 font-label text-label-lg text-text-dark"
                   >
                     {link.label}
                   </a>
@@ -298,7 +319,7 @@ export default function Header({ onNavigate }) {
                     aria-expanded={isOpen}
                     aria-label={`Toggle ${link.label} submenu`}
                     onClick={() => toggleMobileDropdown(link.label)}
-                    className="p-2 text-pure-white hover:text-primary-90 transition-colors duration-state-change"
+                    className="p-2 text-text-grey hover:text-primary-blue transition-colors"
                   >
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       {isOpen ? 'expand_less' : 'expand_more'}
@@ -312,36 +333,33 @@ export default function Header({ onNavigate }) {
                       return (
                         <div key={item.label} className="flex flex-col">
                           <a
-                            href={item.href}
+                            href={item.href.replace(/^#/, '')}
                             onClick={(e) => handleLinkClick(item.href, e)}
-                            className="py-1.5 font-body text-body-md text-primary-95 hover:text-pure-white"
-                            data-design-text-token="body-md"
+                            className="py-1.5 font-body text-body-md text-dark-navy font-medium"
                           >
                             {item.label}
                           </a>
                           {subitems.length > 0 && (
-                            <div className="pl-4 flex flex-col border-l border-primary-30">
+                            <div className="pl-4 flex flex-col border-l border-light-outline">
                               {subitems.map((sub) => {
                                 const inneritems = getChildItems(sub);
                                 return (
                                   <div key={sub.label} className="flex flex-col">
                                     <a
-                                      href={sub.href}
+                                      href={sub.href.replace(/^#/, '')}
                                       onClick={(e) => handleLinkClick(sub.href, e)}
-                                      className="py-1 font-body text-body-md text-primary-90 hover:text-pure-white"
-                                      data-design-text-token="body-md"
+                                      className="py-1 font-body text-body-md text-text-grey hover:text-primary-blue"
                                     >
                                       {sub.label}
                                     </a>
                                     {inneritems.length > 0 && (
-                                      <div className="pl-4 flex flex-col border-l border-primary-30">
+                                      <div className="pl-4 flex flex-col border-l border-light-outline">
                                         {inneritems.map((inner) => (
                                           <a
                                             key={inner.label}
-                                            href={inner.href}
+                                            href={inner.href.replace(/^#/, '')}
                                             onClick={(e) => handleLinkClick(inner.href, e)}
-                                            className="py-1 font-body text-body-md text-primary-90/90 hover:text-pure-white"
-                                            data-design-text-token="body-md"
+                                            className="py-1 font-body text-body-sm text-text-grey hover:text-primary-blue"
                                           >
                                             {inner.label}
                                           </a>
@@ -362,15 +380,14 @@ export default function Header({ onNavigate }) {
             );
           })}
           <a
-            href="#global"
-            onClick={(e) => handleLinkClick('#global', e)}
-            className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-dark-navy text-pure-white font-label text-label-lg"
-            data-design-text-token="label-lg"
+            href="/contact"
+            onClick={(e) => handleLinkClick('/contact', e)}
+            className="mt-3 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-primary-blue text-pure-white font-label text-label-lg"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              location_on
+              request_quote
             </span>
-            <span>Find Your Local Contact</span>
+            <span>Get a Quote</span>
           </a>
         </nav>
       </div>

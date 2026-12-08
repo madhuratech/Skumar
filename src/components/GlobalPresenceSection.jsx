@@ -52,11 +52,11 @@ export default function GlobalPresenceSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-lg border border-light-outline bg-pure-white p-4">
+            <div className="rounded-lg border border-light-outline bg-pure-white p-6 flex items-center justify-center">
               <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrCmr-9tax14ipx9IFBHSW50aWRtHDClN3qpkD-nCPojH6wln1LayOvc8toewAU_ec2bSuKnMDlg5WBiR5G6UGWFyP60XYU2nIKrcuehDncg9oZ_3MlA0kr2QheUCwdSdcnoW40XJghMfuzUGuMaR-eC1loJ1g4ZKOgUE-q8T4olMQxE6DK_V5ZKIfxJlSN8NLKkkc_Ygh993XV3kUtsXspeYsbXd2TiPOooBsPWu96Xgaz0f1LFk2PpoRQPGIY"
-                alt="Global network map highlighting MedCore international service and distribution hubs"
-                className="w-full h-72 lg:h-96 object-cover rounded"
+                src="/assets/products/4 GAS BOX OUTLET.png"
+                alt="S-Kumar Medical 4-Gas Terminal Outlet Box"
+                className="w-full h-64 lg:h-80 object-contain rounded"
               />
             </div>
           </div>

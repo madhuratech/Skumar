@@ -15,13 +15,17 @@ export default function ProductsCatalogPage({ categorySlug, onNavigate }) {
     <div className="bg-light-background min-h-[70vh]">
       {/* Full-Bleed Blended Hero Banner with Layered Blue Waves */}
       <section className="relative overflow-hidden bg-[#002B49] text-pure-white min-h-[400px] lg:min-h-[460px] flex items-center">
-        <img
-          src="https://lh3.googleusercontent.com/aida/ALJJyrCzDoF5wyKqmMri-wTjTn30iiGup-A6kSBDX8Y0YTiiZRe8OhWrKQzY5gaiY3aTxL1nnKhZps_biwPkTdaFVa1CrAy9WasXu61YaT63S3uRJRFXr6_zkN0YAd4-K2zjmbxIu86n5FqyxPm1qrPkCLb8yn7I0mp22dofGXCoKJPKCvDvf7zIm5x6u35LibMxLUUKNiKX8-rVuo-5adep9PkMiv6i7JjoJS11ZiOEwDamhw2Qnv3TeG1r"
-          alt="S-Kumar Medical Gas Plant System"
-          className="absolute inset-y-0 right-0 w-full lg:w-[68%] h-full object-cover pointer-events-none"
-        />
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[56%] bg-gradient-to-l from-[#FFFFFF] via-[#F4F8FC] via-65% to-[#002B49] flex items-center justify-end pr-6 lg:pr-14 pb-10 pointer-events-none">
+          <div className="w-[300px] sm:w-[360px] lg:w-[420px] h-[240px] sm:h-[280px] lg:h-[320px] flex items-center justify-center relative z-[5]">
+            <img
+              src="/assets/products/SEMI AUTOMATIC CONTROL PANEL BOARD.png"
+              alt="S-Kumar Medical Gas Pipeline Systems"
+              className="max-h-full max-w-full w-auto h-auto object-contain opacity-100 drop-shadow-xl"
+            />
+          </div>
+        </div>
         <div
-          className="absolute inset-0 bg-gradient-to-r from-[#002642] via-[#003E68]/90 via-45% to-transparent pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-r from-[#002642] from-25% via-[#003E68]/95 via-42% to-transparent to-58% pointer-events-none"
           aria-hidden="true"
         />
 

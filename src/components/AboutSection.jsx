@@ -58,11 +58,11 @@ export default function AboutSection() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-lg overflow-hidden border border-light-outline bg-light-background">
+            <div className="rounded-lg overflow-hidden border border-light-outline bg-light-background p-6 flex items-center justify-center">
               <img
-                src="https://lh3.googleusercontent.com/aida/ALJJyrDKgLQJQ8unC-bqXxNN2SO9bnHxwVPtk6UiqBheziw9F-5Hho0klfHhH-sax1StIEN_UWdMwVorvT8rDX5HuZE7Nudr1t4FugYl_FG1EwW0J43ZBEw_Hly66xn4EohG2_JRHARGQ3Rdowd5tBjrnOVPHw5vr1Bfajgnq4RHRi9a4JT_ZJ6N_mF-UDlqO3y7f-yJQEu5f3Nl4MKZjMxMJyVMbQ6IexR0dP_4fToMzarBhq_4xQnm_w"
-                alt="MedCore international corporate headquarters and medical engineering center"
-                className="w-full h-80 lg:h-[440px] object-cover"
+                src="/assets/products/SINGLE ARM ANESTHESIA PENDANT.jpeg"
+                alt="S-Kumar Medical Single Arm Anesthesia Pendant and OT Equipment"
+                className="w-full h-72 lg:h-[380px] object-contain"
               />
             </div>
           </div>
